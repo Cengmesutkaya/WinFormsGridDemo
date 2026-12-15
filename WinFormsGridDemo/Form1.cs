@@ -3,6 +3,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using System.ComponentModel;
+using WinFormsGridDemo.Models;
 
 namespace WinFormsGridDemo
 {
@@ -29,7 +30,7 @@ namespace WinFormsGridDemo
             gridControl.DataSource = new BindingList<AccountRecord>(_accounts);
 
             RefreshCharts();
-        }   
+        }
 
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -109,12 +110,5 @@ namespace WinFormsGridDemo
             chartControl.Series.Add(seri);
         }
 
-        private sealed class AccountRecord
-        {
-            public string Code { get; set; } = string.Empty;
-            public string Title { get; set; } = string.Empty;
-            public decimal Balance { get; set; }
-            public bool IsActive { get; set; }
-        }
     }
 }
