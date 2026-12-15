@@ -34,8 +34,9 @@
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             gridControl = new DevExpress.XtraGrid.GridControl();
             splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            panelControl1 = new DevExpress.XtraEditors.PanelControl();
             panelControl2 = new DevExpress.XtraEditors.PanelControl();
+            panelControl1 = new DevExpress.XtraEditors.PanelControl();
+            btnUpdate = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)chartControl).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
@@ -45,10 +46,10 @@
             ((System.ComponentModel.ISupportInitialize)splitContainerControl1.Panel2).BeginInit();
             splitContainerControl1.Panel2.SuspendLayout();
             splitContainerControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
-            panelControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)panelControl2).BeginInit();
             panelControl2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)panelControl1).BeginInit();
+            panelControl1.SuspendLayout();
             SuspendLayout();
             // 
             // btnDelete
@@ -100,6 +101,7 @@
             // 
             // splitContainerControl1.Panel1
             // 
+            splitContainerControl1.Panel1.Controls.Add(btnUpdate);
             splitContainerControl1.Panel1.Controls.Add(btnAdd);
             splitContainerControl1.Panel1.Controls.Add(btnDelete);
             splitContainerControl1.Panel1.Text = "Panel1";
@@ -109,17 +111,9 @@
             splitContainerControl1.Panel2.Controls.Add(panelControl2);
             splitContainerControl1.Panel2.Controls.Add(panelControl1);
             splitContainerControl1.Panel2.Text = "Panel2";
-            splitContainerControl1.Size = new Size(1128, 773);
+            splitContainerControl1.Size = new Size(1128, 771);
             splitContainerControl1.SplitterPosition = 131;
             splitContainerControl1.TabIndex = 5;
-            // 
-            // panelControl1
-            // 
-            panelControl1.Controls.Add(gridControl);
-            panelControl1.Location = new Point(14, 3);
-            panelControl1.Name = "panelControl1";
-            panelControl1.Size = new Size(899, 265);
-            panelControl1.TabIndex = 4;
             // 
             // panelControl2
             // 
@@ -129,11 +123,28 @@
             panelControl2.Size = new Size(899, 237);
             panelControl2.TabIndex = 5;
             // 
+            // panelControl1
+            // 
+            panelControl1.Controls.Add(gridControl);
+            panelControl1.Location = new Point(14, 3);
+            panelControl1.Name = "panelControl1";
+            panelControl1.Size = new Size(899, 265);
+            panelControl1.TabIndex = 4;
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.Location = new Point(3, 164);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(98, 52);
+            btnUpdate.TabIndex = 2;
+            btnUpdate.Text = "Düzenle";
+            btnUpdate.Click += btnUpdate_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1128, 773);
+            ClientSize = new Size(1128, 771);
             Controls.Add(splitContainerControl1);
             Name = "Form1";
             Text = "Cari Ekleme İşlemleri";
@@ -146,10 +157,10 @@
             splitContainerControl1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainerControl1).EndInit();
             splitContainerControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)panelControl1).EndInit();
-            panelControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)panelControl2).EndInit();
             panelControl2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)panelControl1).EndInit();
+            panelControl1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -162,5 +173,6 @@
         private DevExpress.XtraEditors.SplitContainerControl splitContainerControl1;
         private DevExpress.XtraEditors.PanelControl panelControl2;
         private DevExpress.XtraEditors.PanelControl panelControl1;
+        private DevExpress.XtraEditors.SimpleButton btnUpdate;
     }
 }

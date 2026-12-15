@@ -16,6 +16,7 @@ namespace WinFormsGridDemo
         {
             InitializeComponent();
             Load += Form1_Load;
+            gridView1.RowUpdated += gridView1_RowUpdated;
         }
 
         private void Form1_Load(object? sender, EventArgs e)
@@ -32,6 +33,22 @@ namespace WinFormsGridDemo
             RefreshCharts();
         }
 
+        private void gridView1_RowUpdated(object sender, DevExpress.XtraGrid.Views.Base.RowObjectEventArgs e)
+        {
+            if (e.Row is not AccountRecord updated)
+            {
+                return;
+            }
+
+            RefreshCharts();
+
+            XtraMessageBox.Show(
+                $"{updated.Code} - {updated.Title} kaydı güncellendi.",
+                "Bilgi",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -43,9 +60,6 @@ namespace WinFormsGridDemo
 
             _accounts.Add(accountRecord);
             RefreshList();
-
-
-
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -80,6 +94,28 @@ namespace WinFormsGridDemo
                         MessageBoxIcon.Information);
                 }
             }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (!(gridControl.MainView is GridView view) || view.FocusedRowHandle < 0)
+            {
+                XtraMessageBox.Show(
+                    "Lütfen güncellenecek bir kayıt seçin.",
+                    "Uyarı",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            XtraMessageBox.Show(
+                "Seçili kaydı grid üzerinde düzenleyebilirsiniz. Düzenleme tamamlandığında kayıt otomatik güncellenir.",
+                "Bilgi",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            view.FocusedColumn = view.VisibleColumns.Count > 0 ? view.VisibleColumns[0] : view.FocusedColumn;
+            view.ShowEditor();
         }
 
         public void AddSampleData()
