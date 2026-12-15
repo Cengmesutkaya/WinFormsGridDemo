@@ -23,16 +23,13 @@ namespace WinFormsGridDemo
         }
 
 
-
-
-        private void ListeyiYenile()
+        private void RefreshList()
         {
             gridControl.DataSource = null;
             gridControl.DataSource = new BindingList<AccountRecord>(_accounts);
 
-            GrafikleriYenile();
+            RefreshCharts();
         }   
-
 
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -44,7 +41,7 @@ namespace WinFormsGridDemo
             accountRecord.IsActive = true;
 
             _accounts.Add(accountRecord);
-            ListeyiYenile();
+            RefreshList();
 
 
 
@@ -73,7 +70,7 @@ namespace WinFormsGridDemo
                 if (confirm == DialogResult.Yes)
                 {
                     _accounts.Remove(selected);
-                    ListeyiYenile();
+                    RefreshList();
 
                     XtraMessageBox.Show(
                         "Kayıt başarıyla silindi.",
@@ -94,9 +91,10 @@ namespace WinFormsGridDemo
 
             gridControl.DataSource = new BindingList<AccountRecord>(_accounts);
 
-            ListeyiYenile();
+            RefreshList();
         }
-        private void GrafikleriYenile()
+
+        private void RefreshCharts()
         {
             chartControl.Series.Clear();
 
