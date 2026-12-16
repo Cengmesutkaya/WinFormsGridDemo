@@ -3,7 +3,6 @@ using DevExpress.XtraGrid.Views.Base;
 using System;
 using System.ComponentModel;
 using System.Globalization;
-using System.Linq;
 using System.Windows.Forms;
 using WinFormsGridDemo.Models;
 using WinFormsGridDemo.Repositories;
@@ -259,10 +258,16 @@ namespace WinFormsGridDemo
         {
             try
             {
-                if (!TryGetSelectedCustomerId(lueInvoiceCustomer, out int customerId))
+                int customerId = Convert.ToInt32(lueInvoiceCustomer.EditValue ?? 0);
+                if (customerId <= 0)
+                {
+                    XtraMessageBox.Show(this, "Lütfen bir müşteri seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    lueInvoiceCustomer.Focus();
                     return;
+                }
 
-                if (!TryParseAmount(txtInvoiceAmount.Text, out decimal amount))
+                if (!decimal.TryParse((txtInvoiceAmount.Text ?? "").Trim().Replace(',', '.'),
+                        NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount) || amount <= 0)
                 {
                     XtraMessageBox.Show(this, "Geçerli bir fatura tutarı girin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtInvoiceAmount.Focus();
@@ -317,10 +322,16 @@ namespace WinFormsGridDemo
         {
             try
             {
-                if (!TryGetSelectedCustomerId(luePaymentCustomer, out int customerId))
+                int customerId = Convert.ToInt32(luePaymentCustomer.EditValue ?? 0);
+                if (customerId <= 0)
+                {
+                    XtraMessageBox.Show(this, "Lütfen bir müşteri seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    luePaymentCustomer.Focus();
                     return;
+                }
 
-                if (!TryParseAmount(txtPaymentAmount.Text, out decimal amount))
+                if (!decimal.TryParse((txtPaymentAmount.Text ?? "").Trim().Replace(',', '.'),
+                        NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount) || amount <= 0)
                 {
                     XtraMessageBox.Show(this, "Geçerli bir ödeme tutarı girin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPaymentAmount.Focus();
@@ -358,50 +369,5 @@ namespace WinFormsGridDemo
             }
         }
 
-        private bool TryGetSelectedCustomerId(LookUpEdit lookup, out int customerId)
-        {
-            customerId = 0;
-            if (lookup.EditValue == null || lookup.EditValue == DBNull.Value)
-            {
-                XtraMessageBox.Show(this, "Lütfen bir müşteri seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                lookup.Focus();
-                return false;
-            }
-
-            try
-            {
-                customerId = Convert.ToInt32(lookup.EditValue);
-                if (customerId <= 0)
-                {
-                    XtraMessageBox.Show(this, "Lütfen geçerli bir müşteri seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    lookup.Focus();
-                    return false;
-                }
-                return true;
-            }
-            catch
-            {
-                XtraMessageBox.Show(this, "Lütfen geçerli bir müşteri seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                lookup.Focus();
-                return false;
-            }
-        }
-
-        private static bool TryParseAmount(string? text, out decimal amount)
-        {
-            amount = 0m;
-            if (string.IsNullOrWhiteSpace(text)) return false;
-
-            string normalized = text.Trim().Replace(" ", "");
-            // Hem TR (virgül) hem EN (nokta) girişlerini destekle
-            if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.CurrentCulture, out amount))
-                return amount > 0;
-            if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out amount))
-                return amount > 0;
-            if (decimal.TryParse(normalized.Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out amount))
-                return amount > 0;
-
-            return false;
-        }
     }
 }
