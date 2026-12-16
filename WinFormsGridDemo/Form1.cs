@@ -120,11 +120,10 @@ namespace WinFormsGridDemo
 
         public void AddSampleData()
         {
-            _accounts.Add(new AccountRecord { Code = "A001", Title = "SümeR Gıda", Balance = 1000.00m, IsActive = true });
+            _accounts.Add(new AccountRecord { Code = "A001", Title = "Sümer Gıda", Balance = 1000.00m, IsActive = true });
             _accounts.Add(new AccountRecord { Code = "A002", Title = "LC Waikiki", Balance = 5000.00m, IsActive = true });
             _accounts.Add(new AccountRecord { Code = "A003", Title = "Defacto", Balance = 2000.00m, IsActive = false });
-            _accounts.Add(new AccountRecord { Code = "A004", Title = "Rmira Teknoloji", Balance = 1500.00m, IsActive = true });
-            _accounts.Add(new AccountRecord { Code = "A005", Title = "Lila Kozmetik", Balance = 8000.00m, IsActive = true });
+            _accounts.Add(new AccountRecord { Code = "A004", Title = "Rubikas Teknoloji", Balance = 1500.00m, IsActive = true });
 
             gridControl.DataSource = new BindingList<AccountRecord>(_accounts);
 
